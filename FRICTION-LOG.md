@@ -16,8 +16,9 @@ ENTRY 2: the plugin name in example-config.yml didn't match after pvtr install
 What happened: after pvtr install openssf/github-repo, the example config's plugin: github-repo doesn't match the installed name
 Status: tracked in pvtr-github-repo-scanner #552, my PR #557 adds a comment listing the name for all three install paths (pvtr install, --local, Docker)
 
-ENTRY 3: the run summary counted Not Applicable as Warnings
-Status: reported in privateer-sdk #410 and #435, fixed in privateer-sdk #464
+ENTRY 3: warnings that looked like failures
+What happened: a successful plugin install printed 4 catalog warnings that looked like failures, and the run summary said 25 warnings when most were just Not Applicable
+Status: I reported both, privateer-sdk #410 (install) and #435 (summary), both fixed in privateer-sdk #464
 
 ENTRY 4: reading the results wasn't obvious
 What happened: INFO, WARN and ERROR in the output map to Passed, Needs Review and Failed or Unknown, Not Applicable isn't printed, and the summary counts controls, not requirements
