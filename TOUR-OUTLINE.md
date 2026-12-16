@@ -27,4 +27,4 @@ I wrote this from my own runs. the entry numbers point to FRICTION-LOG.md, so ea
 ## status
 
 - step 7 is written (read-your-results.md)
-- I've done every other step myself at least once, the outline is what I'd write next
+- most steps come from my own runs. pvtr doctor, list --installable and config validate are the ones I still need to try before writing those steps
