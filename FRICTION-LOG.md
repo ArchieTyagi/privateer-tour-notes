@@ -66,8 +66,24 @@ ENTRY 14: generated plugins write logs that fail cue vet
 What happened: main.go.tmpl sets PluginUri to "github.com/..." without https://, so author.uri fails Gemara's pattern. With https:// added, the log passed cue vet against v1.5.0
 Status: reported in plugin-generator-templates #74
 
+ENTRY 15: a run where everything passes prints nothing
+What happened: example-config.yml says loglevel "default: info", but the real default is error (sdk config/config.go line 110), so [INFO] passes and even the summary line are hidden. I thought my plugin did not run until I added -l info
+Status: reported in plugin-generator-templates #00
+
+ENTRY 16: plain pvtr run in a new plugin folder says no plugins were requested
+What happened: without -c, pvtr only looks for config.yml (here and in ~/.privateer), but the generator names the file example-config.yml. When no file is found, pvtr hides that and says no plugins were requested in config "", which sends you to fix your targets instead of your file name
+Status: not reported
+
+ENTRY 15: a run where everything passes prints nothing
+What happened: example-config.yml says loglevel "default: info", but the real default is error (sdk config/config.go line 110), so [INFO] passes and even the summary line are hidden. I thought my plugin did not run until I added -l info
+Status: reported in plugin-generator-templates #75
+
+ENTRY 16: plain pvtr run in a new plugin folder says no plugins were requested
+What happened: without -c, pvtr only looks for config.yml (here and in ~/.privateer), but the generator names the file example-config.yml. When no file is found, pvtr hides that and says no plugins were requested in config "", which sends you to fix your targets instead of your file name
+Status: not reported
+
 ## Ranked by severity
 
 - High: entry 14 (every generated plugin writes invalid Gemara logs), entry 2 (a new user's first run fails), entry 3 (wrong counts in the summary, now fixed)
-- Medium: entries 12, 13, 7 and 8 (they mislead or block a new plugin author)
-- Low: entries 1, 4, 5, 6, 9, 10 and 11 (small, or already fixed or reported)
+- Medium: entries 15, 12, 13, 7 and 8 (they mislead or block a new plugin author)
+- Low: entries 1, 4, 5, 6, 9, 10, 11 and 16 (small, or already fixed or reported)
